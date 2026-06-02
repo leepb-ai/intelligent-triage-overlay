@@ -39,3 +39,13 @@ export const deleteRecord = (id) => {
     return false;
   }
 };
+
+export const clearAllRecords = () => {
+  try {
+    localStorage.removeItem('healthsync_triage_records');
+    return true;
+  } catch (e) {
+    console.error("Failed to clear records", e);
+    return false;
+  }
+};
