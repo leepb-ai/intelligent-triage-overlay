@@ -1,16 +1,29 @@
-# React + Vite
+# HealthSync Triage UI
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+This React/Vite app is the browser interface for the experimental HealthSync
+triage prototype. It collects vitals and red-flag inputs, shows a calculated
+priority, and allows a clinician override.
 
-Currently, two official plugins are available:
+> This is a prototype for software development and research only. It is not
+> clinically validated and must not be used for patient-care decisions.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Develop
 
-## React Compiler
+Requires Node.js and npm.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+```bash
+npm ci
+npm run dev
+```
 
-## Expanding the ESLint configuration
+## Available scripts
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+```bash
+npm run lint
+npm run build
+npm run preview
+```
+
+The current UI uses the local scoring module in `src/lib/scoring.js`. It is
+not yet connected to the FastAPI backend; see the
+[repository README](../../README.md) for the full project status.
